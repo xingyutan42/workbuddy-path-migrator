@@ -1,0 +1,66 @@
+{
+  "_readme": "Example path mapping configuration for workbuddy-path-migrator. Copy to path_map.json and customize old/new roots on the same drive.",
+  "version": 1,
+  "root": {
+    "old": "D:\\DemoWorkspace\\legacy_root",
+    "new": "D:\\DemoWorkspace\\workspace"
+  },
+  "options": {
+    "create_old_path_junctions": true,
+    "preserve_chinese_display_names": true,
+    "generate_path_map_md": "PATH_MAP.md",
+    "default_workspace_new_rel": "tmp"
+  },
+  "top_level": [
+    {
+      "old_name": "01_Projects",
+      "action": "migrate_children",
+      "new_rel": "pro",
+      "create_junction": true,
+      "note": "Rename and move each child project into workspace/pro/<new_name>"
+    },
+    {
+      "old_name": "99_Scratch",
+      "action": "move_dir",
+      "new_rel": "tmp",
+      "display_name": "临时工作区",
+      "create_junction": true,
+      "note": "Move entire scratch workspace directly"
+    },
+    {
+      "old_name": "02_Automations",
+      "action": "merge_children",
+      "new_rel": "pro",
+      "create_junction": true,
+      "children": [
+        {
+          "old_name": "daily-digest-job",
+          "new_name": "daily-digest-job",
+          "display_name": "每日摘要任务"
+        }
+      ]
+    },
+    {
+      "old_name": "90_ArchiveAssets",
+      "action": "skip",
+      "create_junction": false,
+      "note": "Leave legacy archive untouched"
+    }
+  ],
+  "level2": {
+    "01_Projects": [
+      {
+        "old_name": "示例知识库",
+        "new_name": "demo-wiki",
+        "display_name": "示例知识库",
+        "has_git": true
+      },
+      {
+        "old_name": "示例脚本工具",
+        "new_name": "demo-cli",
+        "display_name": "示例脚本工具",
+        "has_git": false
+      }
+    ]
+  }
+}
